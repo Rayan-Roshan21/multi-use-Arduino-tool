@@ -1,6 +1,6 @@
 # multi-use-Arduino-tool
 
-Turns an Elegoo UNO R3, a 16x2 LCD, a button, a buzzer and a joystick into a five-mode desk gadget.
+Turns an Elegoo UNO R3, a 16x2 LCD, a button, a buzzer and a joystick into a four-mode desk gadget.
 
 It has two halves:
 
@@ -14,10 +14,9 @@ They talk over the USB cable as plain text lines at 115200 baud.
 | # | Mode | Shows | Tap the button |
 |---|------|-------|----------------|
 | 1 | Clock | Time, date, weather (Open-Meteo, no key) | Switch weather / seconds |
-| 2 | Focus | 25 min work, 5 min break timer; beeps when done | Start / pause |
-| 3 | Mac | CPU, memory, battery, free disk | Switch page |
-| 4 | Music | Current track from Spotify or Apple Music | Play / pause |
-| 5 | Stocks | Your watchlist, shuffled | Next stock |
+| 2 | Mac | CPU, memory, battery, free disk | Switch page |
+| 3 | Music | Current track from Spotify or Apple Music | Play / pause |
+| 4 | Stocks | Your watchlist, shuffled | Next stock |
 
 ## Controls
 
@@ -129,7 +128,7 @@ On the first run, macOS may ask whether Terminal can control Spotify or Music. S
 
 ## Make it yours
 
-Edit the settings at the top of `hub.py`: `CITY`, `LATITUDE`, `LONGITUDE`, `WORK_MINUTES`, `BREAK_MINUTES`, `WATCHLIST` and `ROTATE_SECONDS`.
+Edit the settings at the top of `hub.py`: `CITY`, `LATITUDE`, `LONGITUDE`, `WATCHLIST` and `ROTATE_SECONDS`.
 
 If joystick left/right feel backwards, set `FLIP_X` (or `FLIP_Y`) to `true` at the top of `bridge_v4.ino` and upload again.
 
@@ -165,7 +164,7 @@ python lcd_test.py
 
 Plain text lines at 115200 baud.
 
-- Mac to Arduino: two lines (top, bottom) show on the LCD. The single line `BEEP` plays a sound.
+- Mac to Arduino: two lines (top, bottom) show on the LCD. The single line `BEEP` plays a sound (the sketch supports it, and `lcd_test.py` uses it, but `hub.py` no longer does).
 - Arduino to Mac: `PRESS`, `HOLD`, `LEFT`, `RIGHT`, `UP`, `DOWN`.
 
 ## Notes
